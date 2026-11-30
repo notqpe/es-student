@@ -1,0 +1,63 @@
+задание: 2.2.2
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: 5035586062A07A9F
+порт: /dev/ttyACM0
+начало: 2026-11-30T09:30:57
+   0.000 --> uptime
+   0.001 <-- uptime
+   0.001 <-- dbg read_line:95 got uptime
+   0.001 <-- uptime: 10656 ms
+   0.402 --> boot_info
+   0.403 <-- boot_info
+   0.403 <-- dbg read_line:95 got boot_info
+   0.404 <-- vector table   0x10000100
+   0.404 <-- stack top    0x20042000
+   0.404 <-- reset        0x100001f7
+   0.405 <-- reset (even) 0x100001f6
+   0.405 <-- gpio in        0xd0000004
+   0.405 <-- led bit      0
+   0.406 <-- gpio_get     0
+   0.806 --> uptime
+   0.807 <-- uptime
+   0.807 <-- dbg read_line:95 got uptime
+   0.807 <-- uptime: 11462 ms
+   1.208 --> boot_info
+   1.209 <-- boot_info
+   1.209 <-- dbg read_line:95 got boot_info
+   1.210 <-- vector table   0x10000100
+   1.210 <-- stack top    0x20042000
+   1.210 <-- reset        0x100001f7
+   1.211 <-- reset (even) 0x100001f6
+   1.211 <-- gpio in        0xd0000004
+   1.211 <-- led bit      1
+   1.212 <-- gpio_get     1
+   1.612 --> uptime
+   1.613 <-- uptime
+   1.613 <-- dbg read_line:95 got uptime
+   1.613 <-- uptime: 12268 ms
+   2.015 --> boot_info
+   2.015 <-- boot_info
+   2.016 <-- dbg read_line:95 got boot_info
+   2.016 <-- vector table   0x10000100
+   2.017 <-- stack top    0x20042000
+   2.017 <-- reset        0x100001f7
+   2.017 <-- reset (even) 0x100001f6
+   2.018 <-- gpio in        0xd0000004
+   2.018 <-- led bit      1
+   2.018 <-- gpio_get     1
+   2.419 --> uptime
+   2.420 <-- uptime
+   2.420 <-- dbg read_line:95 got uptime
+   2.420 <-- uptime: 13075 ms
+   2.821 --> boot_info
+   2.822 <-- boot_info
+   2.823 <-- dbg read_line:95 got boot_info
+   2.823 <-- vector table   0x10000100
+   2.824 <-- stack top    0x20042000
+   2.824 <-- reset        0x100001f7
+   2.825 <-- reset (even) 0x100001f6
+   2.825 <-- gpio in        0xd0000004
+   2.825 <-- led bit      0
+   2.826 <-- gpio_get     0
+итог: отправлено команд 8, принято строк 48
