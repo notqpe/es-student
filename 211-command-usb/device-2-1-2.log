@@ -3,30 +3,30 @@
 устройство: 2e8a:000a
 серийный номер: 5035586062A07A9F
 порт: /dev/ttyACM0
-начало: 2026-11-30T08:35:08
+начало: 2026-11-30T08:38:23
    0.000 --> enable
-   0.121 <-- enable
-   0.121 <-- dbg read_line:68 got enable
-   0.122 <-- inf handle_command:31 led on
-   2.125 --> disable
-   2.282 <-- disable
-   2.282 <-- dbg read_line:68 got disable
-   2.283 <-- inf handle_command:36 led off
-   4.286 --> info
-   4.383 <-- info
-   4.383 <-- dbg read_line:68 got info
-   4.384 <-- project: 211-command-usb
-   4.384 <-- repo: https://github.com/notqpe/es-student
-   4.385 <-- board: pico
-   4.385 <-- serial: 5035586062A07A9F
-   4.386 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   4.386 <-- pico-sdk: 2.3.0
-   6.388 --> ping
-   6.484 <-- ping
-   6.484 <-- dbg read_line:68 got ping
-   6.485 <-- err handle_command:48 unknown command: ping
-   8.487 --> nosuchcommand
-   8.765 <-- nosuchcommand
-   8.766 <-- dbg read_line:68 got nosuchcommand
-   8.767 <-- err handle_command:48 unknown command: nosuchcommand
+   0.139 <-- enable
+   0.139 <-- dbg read_line:96 got enable
+   0.140 <-- inf cmd_enable:30 led on
+   2.143 --> disable
+   2.300 <-- disable
+   2.300 <-- dbg read_line:96 got disable
+   2.301 <-- inf cmd_disable:36 led off
+   4.303 --> info
+   4.401 <-- info
+   4.401 <-- dbg read_line:96 got info
+   4.402 <-- project: 211-command-usb
+   4.403 <-- repo: https://github.com/notqpe/es-student
+   4.403 <-- board: pico
+   4.403 <-- serial: 5035586062A07A9F
+   4.404 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   4.404 <-- pico-sdk: 2.3.0
+   6.407 --> ping
+   6.503 <-- ping
+   6.503 <-- dbg read_line:96 got ping
+   6.503 <-- pong
+   8.507 --> nosuchcommand
+   8.783 <-- nosuchcommand
+   8.784 <-- dbg read_line:96 got nosuchcommand
+   8.785 <-- err handle_command:77 unknown command: nosuchcommand
 итог: отправлено команд 5, принято строк 20
