@@ -1,6 +1,7 @@
 #include "device.h"
 
 #include <stdio.h>
+#include "pico/version.h"
 #include "pico/unique_id.h"
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sysinfo.h"
@@ -20,4 +21,6 @@ void device_info(void)
     printf("board: %s\n", DEVICE_BOARD);
     printf("serial: %s\n", board_id);
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", manufacturer, part, revision);
+    printf("pico sdk: %s\n", PICO_SDK_VERSION_STRING);
+
 }
