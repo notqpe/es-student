@@ -3,26 +3,26 @@
 устройство: 2e8a:000a
 серийный номер: 5035586062A07A9F
 порт: /dev/ttyACM0
-начало: 2026-11-30T07:52:04
+начало: 2026-11-30T08:15:41
    0.000 --> enable
-   0.128 <-- enable
-   0.128 <-- dbg read_line:68 got enable
-   0.129 <-- inf handle_command:31 led on
-   2.132 --> disable
-   2.289 <-- disable
-   2.289 <-- dbg read_line:68 got disable
-   2.290 <-- inf handle_command:36 led off
-   4.294 --> info
-   4.389 <-- info
-   4.390 <-- dbg read_line:68 got info
-   4.390 <-- project: 134-led-module
-   4.391 <-- repo: https://github.com/notqpe/es-student
-   4.391 <-- board: pico
-   4.392 <-- serial: 5035586062A07A9F
-   4.392 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   4.393 <-- pico sdk: 2.3.0
-   6.397 --> nosuchcommand
-   6.671 <-- nosuchcommand
-   6.672 <-- dbg read_line:68 got nosuchcommand
-   6.672 <-- err handle_command:48 unknown command: nosuchcommand
+   0.123 <-- enable
+   0.123 <-- dbg read_line:68 got enable
+   0.124 <-- inf handle_command:31 led on
+   2.127 --> disable
+   2.284 <-- disable
+   2.285 <-- dbg read_line:68 got disable
+   2.285 <-- inf handle_command:36 led off
+   4.289 --> info
+   4.385 <-- info
+   4.385 <-- dbg read_line:68 got info
+   4.386 <-- project: 211-command-usb
+   4.386 <-- repo: https://github.com/notqpe/es-student
+   4.387 <-- board: pico
+   4.387 <-- serial: 5035586062A07A9F
+   4.388 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   4.388 <-- pico-sdk: 2.3.0
+   6.392 --> nosuchcommand
+   6.667 <-- nosuchcommand
+   6.667 <-- dbg read_line:68 got nosuchcommand
+   6.668 <-- err handle_command:48 unknown command: nosuchcommand
 итог: отправлено команд 4, принято строк 17
