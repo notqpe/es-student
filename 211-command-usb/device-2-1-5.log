@@ -1,0 +1,16 @@
+задание: 2.1.5
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: 5035586062A07A9F
+порт: /dev/ttyACM0
+начало: 2026-11-30T09:08:49
+   0.000 --> dev_info
+   0.172 <-- dev_info
+   0.172 <-- dbg read_line:117 got dev_info
+   0.173 <-- struct          address     size offset value
+   0.173 <-- device_card     0x20000f98    20
+   0.174 <-- - version       0x20000f98     4      0 0x00010000
+   0.175 <-- - name          0x20000f9c    13      4 es-cmd-usb
+   0.176 <-- - revision      0x20000fa9     1     17 2
+   0.176 <-- fields 18, sizeof 20, padding 2
+итог: отправлено команд 1, принято строк 8
