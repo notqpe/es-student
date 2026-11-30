@@ -1,6 +1,6 @@
 #pragma once
 
-#define DEVICE_NAME "es-led-module"
+#define DEVICE_NAME "es-command-usb"
 #define FIRMWARE_VERSION "1.0.0"
 
 #define DEVICE_PROJECT "134-led-module"
