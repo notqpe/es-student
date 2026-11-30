@@ -1,0 +1,45 @@
+задание: 2.1.6
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: 5035586062A07A9F
+порт: /dev/ttyACM0
+начало: 2026-11-30T09:14:46
+   0.000 --> boot_info
+   0.190 <-- boot_info
+   0.191 <-- dbg read_line:123 got boot_info
+   0.191 <-- vector table   0x10000100
+   0.192 <-- stack top    0x20042000
+   0.192 <-- reset        0x100001f7
+   0.193 <-- reset (even) 0x100001f6
+   0.193 <-- gpio in        0xd0000004
+   0.193 <-- led bit      0
+   0.194 <-- gpio_get     0
+   2.196 --> enable
+   2.332 <-- enable
+   2.333 <-- dbg read_line:123 got enable
+   2.333 <-- inf cmd_enable:31 led on
+   4.336 --> boot_info
+   4.533 <-- boot_info
+   4.533 <-- dbg read_line:123 got boot_info
+   4.534 <-- vector table   0x10000100
+   4.534 <-- stack top    0x20042000
+   4.535 <-- reset        0x100001f7
+   4.535 <-- reset (even) 0x100001f6
+   4.536 <-- gpio in        0xd0000004
+   4.536 <-- led bit      1
+   4.536 <-- gpio_get     1
+   6.539 --> disable
+   6.694 <-- disable
+   6.695 <-- dbg read_line:123 got disable
+   6.695 <-- inf cmd_disable:37 led off
+   8.698 --> boot_info
+   8.895 <-- boot_info
+   8.896 <-- dbg read_line:123 got boot_info
+   8.896 <-- vector table   0x10000100
+   8.896 <-- stack top    0x20042000
+   8.897 <-- reset        0x100001f7
+   8.897 <-- reset (even) 0x100001f6
+   8.898 <-- gpio in        0xd0000004
+   8.898 <-- led bit      0
+   8.898 <-- gpio_get     0
+итог: отправлено команд 5, принято строк 33
