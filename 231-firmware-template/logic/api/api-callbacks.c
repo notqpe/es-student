@@ -66,7 +66,7 @@ static void cmd_pi_start(const command_t *command)
 
     if (command->argc > 1 || (command->argc == 1 && !parse_u32(command->argv[0], &terms)))
     {
-        printf("error: usage pi_start [terms]\n");
+        printf("error: usage pi_start [<terms>]\n");
         return;
     }
 
