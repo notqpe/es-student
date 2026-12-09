@@ -72,7 +72,7 @@ static void cmd_pi_start(const command_t *command)
 
     if (terms == 0)
     {
-        printf("error: terms must be greater then 0\n");
+        printf("error: terms must be greater than 0\n");
         return;
     }
 
