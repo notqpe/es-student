@@ -1,0 +1,36 @@
+задание: 2.2.4
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: 5035586062A07A9F
+порт: /dev/ttyACM0
+начало: 2026-12-09T07:57:42
+   0.002 --> main_time_reset
+   0.002 <-- main_time_reset
+   0.002 <-- dbg read_line:171 got main_time_reset
+   0.003 <-- max reset
+   2.007 --> main_time_exec
+   2.007 <-- main_time_exec
+   2.008 <-- dbg read_line:171 got main_time_exec
+   2.008 <-- iteration avg 2.53 us, max 536 us
+   3.011 --> calc_pi
+   3.011 <-- calc_pi
+   3.011 <-- dbg read_line:171 got calc_pi
+   7.734 <-- pi: 3.14159165
+   7.734 <-- time: 4722 ms
+   9.139 --> main_time_exec
+   9.139 <-- main_time_exec
+   9.140 <-- dbg read_line:171 got main_time_exec
+   9.140 <-- iteration avg 5.80 us, max 4723197 us
+  14.151 --> main_time_exec
+  14.152 <-- main_time_exec
+  14.152 <-- dbg read_line:171 got main_time_exec
+  14.153 <-- iteration avg 2.68 us, max 4723197 us
+  15.155 --> main_time_reset
+  15.155 <-- main_time_reset
+  15.156 <-- dbg read_line:171 got main_time_reset
+  15.156 <-- max reset
+  16.159 --> main_time_exec
+  16.160 <-- main_time_exec
+  16.160 <-- dbg read_line:171 got main_time_exec
+  16.161 <-- iteration avg 2.62 us, max 258 us
+итог: отправлено команд 7, принято строк 22
