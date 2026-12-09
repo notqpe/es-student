@@ -8,6 +8,7 @@
 #include "pico/stdlib.h"
 #include "device.h"
 #include "led-task.h"
+#include "button-task.h"
 #include "profiling.h"
 
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
@@ -70,7 +71,7 @@ static void cmd_info(const command_t *command)
 static void cmd_uptime(const command_t *command)
 {
     (void)command;
-    printf("uptime: %llu ms\n", time_us_64() / 1000);
+    printf("uptime: %llu ms\n", (unsigned long long)(time_us_64() / 1000));
 }
 
 static void cmd_calc_pi(const command_t *command)
@@ -94,7 +95,7 @@ static void cmd_calc_pi(const command_t *command)
     uint64_t spent_us = time_us_64() - start_us;
 
     printf("pi: %.9f\n", pi_result);
-    printf("time: %llu ms\n", spent_us / 1000);
+    printf("time: %llu ms\n", (unsigned long long)(spent_us / 1000));
 }
 
 static void cmd_main_time_exec(const command_t *command)
@@ -157,6 +158,14 @@ static void cmd_led_period(const command_t *command)
     led_print();
 }
 
+static void cmd_button(const command_t *command)
+{
+    (void)command;
+    printf("button: %s, presses %u\n",
+           button_task_is_pressed() ? "pressed" : "released",
+           (unsigned)button_task_get_press_count());
+}
+
 static const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
@@ -165,6 +174,7 @@ static const api_command_t api_commands[] = {
     { "led_disable", "turn led off", cmd_led_disable },
     { "led_blink", "blink led", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
+    { "button", "button state and press count", cmd_button },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
 };
