@@ -32,11 +32,11 @@ int main()
     stdio_text_protocol_init();
     led_task_init();
 
-    // нажатие переводит светодиод в следующее состояние
-    button_task_init(PLATFORM_BUTTON_1, led_task_next_state);
+    // короткое нажатие первой кнопки — следующее состояние светодиода, долгое — мигание
+    button_task_init(PLATFORM_BUTTON_LED, led_task_next_state, led_task_blink);
 
-    // вторая кнопка меняет период мигания по кругу
-    button_task_init(PLATFORM_BUTTON_2, led_task_next_period);
+    // у второй кнопки долгого действия нет
+    button_task_init(PLATFORM_BUTTON_PERIOD, led_task_next_period, NULL);
 
     while (1)
     {

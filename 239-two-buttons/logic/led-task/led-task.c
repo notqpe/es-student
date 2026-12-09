@@ -72,6 +72,11 @@ void led_task_next_state(void)
     }
 }
 
+void led_task_blink(void)
+{
+    led_task_set_state(LED_STATE_BLINK);
+}
+
 void led_task_next_period(void)
 {
     static const uint32_t periods_ms[] = { 250, 500, 1000 };

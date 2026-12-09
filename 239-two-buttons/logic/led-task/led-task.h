@@ -17,6 +17,9 @@ led_state_t led_task_get_state(void);
 // Переводит светодиод в следующее состояние по кругу: выключен, горит, мигает.
 void led_task_next_state(void);
 
+// Переводит светодиод в состояние «мигает».
+void led_task_blink(void);
+
 // Переводит период на следующий из круга 250, 500, 1000 мс.
 void led_task_next_period(void);
 

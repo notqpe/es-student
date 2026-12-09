@@ -4,8 +4,8 @@
 
 // кнопки платы; сколько их, знает platform
 typedef enum {
-    PLATFORM_BUTTON_1,
-    PLATFORM_BUTTON_2,
+    PLATFORM_BUTTON_LED,
+    PLATFORM_BUTTON_PERIOD,
     PLATFORM_BUTTON_COUNT,
 } platform_button_t;
 
