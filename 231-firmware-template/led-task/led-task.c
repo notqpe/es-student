@@ -2,6 +2,7 @@
 
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
+#include "systime/systime.h"
 
 #define LED_PIN 25
 #define LED_DEFAULT_PERIOD_MS 1000
@@ -15,28 +16,6 @@ static void led_write(bool on)
 {
     led_level = on;
     gpio_put(LED_PIN, on);
-}
-
-// Следующее срабатывание отсчитывается от прошлого, а не от текущего момента,
-// поэтому моменты не уползают от сетки периода. Если прибор отстал больше чем
-// на период, пропущенные срабатывания не догоняются: отсчёт начинается заново.
-static bool period_elapsed(uint64_t *last_us, uint64_t period_us)
-{
-    uint64_t now_us = time_us_64();
-
-    if (now_us - *last_us < period_us)
-    {
-        return false;
-    }
-
-    *last_us += period_us;
-
-    if (now_us - *last_us >= period_us)
-    {
-        *last_us = now_us;
-    }
-
-    return true;
 }
 
 // полупериод мигания в микросекундах
@@ -70,7 +49,7 @@ void led_task_set_state(led_state_t state)
 
     case LED_STATE_BLINK:
         // метка в прошлом: первое переключение случится сразу
-        last_toggle_us = time_us_64() - half_period_us();
+        last_toggle_us = systime_us() - half_period_us();
         break;
     }
 }
@@ -123,7 +102,7 @@ void led_task_handle(void)
         break;
 
     case LED_STATE_BLINK:
-        if (period_elapsed(&last_toggle_us, half_period_us()))
+        if (systime_period_elapsed(&last_toggle_us, half_period_us()))
         {
             led_write(!led_level);
         }
