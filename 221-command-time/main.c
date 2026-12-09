@@ -112,6 +112,16 @@ void cmd_main_time_reset(void)
     printf("max reset\n");
 }
 
+void cmd_clk_sys_low(void)
+{
+    clk_sys_low();
+}
+
+void cmd_clk_sys_default(void)
+{
+    clk_sys_default();
+}
+
 void cmd_ping(void)
 {
     printf("pong\n");
@@ -127,6 +137,8 @@ const struct command_t commands[] = {
     { "boot_info", cmd_boot_info },
     { "clk_info", cmd_clk_info },
     { "uptime", cmd_uptime },
+    { "clk_sys_low", cmd_clk_sys_low },
+    { "clk_sys_default", cmd_clk_sys_default },
     { "calc_pi", cmd_calc_pi },
     { "main_time_exec", cmd_main_time_exec },
     { "main_time_reset", cmd_main_time_reset },
