@@ -1,13 +1,13 @@
-#include <stdio.h>
-#include "pico/stdlib.h"
+#include <stddef.h>
 #include "firmware.h"
 #include "logging/log.h"
-#include "led-task.h"
-#include "button-task.h"
-#include "pi-task.h"
+#include "platform/platform.h"
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
+#include "pi-task/pi-task.h"
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
-#include "api.h"
+#include "api/api.h"
 
 typedef enum {
     STOPWATCH_LOOP,
@@ -19,19 +19,21 @@ typedef enum {
 
 int main()
 {
-    stdio_init_all();
+    platform_init();
 
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
-
-    led_task_init();
-    button_task_init();
-    stdio_text_protocol_init();
 
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
     profiling_stopwatch_init(STOPWATCH_COMMAND, "command");
     profiling_stopwatch_init(STOPWATCH_LED, "led");
     profiling_stopwatch_init(STOPWATCH_BUTTON, "button");
     profiling_stopwatch_init(STOPWATCH_PI, "pi");
+
+    stdio_text_protocol_init();
+    led_task_init();
+
+    // нажатие переводит светодиод в следующее состояние
+    button_task_init(led_task_next_state);
 
     while (1)
     {
@@ -49,7 +51,7 @@ int main()
         pi_task_handle();
         profiling_stop(STOPWATCH_PI);
 
-        // приём символа и выполнение команды
+        // команда из протокола — в api
         profiling_start(STOPWATCH_COMMAND);
         const command_t *command = stdio_text_protocol_handle();
         if (command != NULL)
