@@ -1,0 +1,46 @@
+задание: 3.1.2
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: 5035586062A07A9F
+порт: /dev/ttyACM0
+начало: 2026-12-10T13:25:28
+   0.000 --> 
+   0.502 --> help
+   0.503 <-- help
+   0.503 <-- help             list of commands
+   0.503 <-- info             device passport
+   0.503 <-- uptime           time since reset
+   0.503 <-- pi_start         start pi calculation: pi_start [terms]
+   0.503 <-- pi               pi result or state
+   0.503 <-- led_enable       turn led on
+   0.504 <-- led_disable      turn led off
+   0.504 <-- led_blink        blink led
+   0.504 <-- led_period       set blink period: led_period <period_ms>
+   0.504 <-- button           button state and press count
+   0.504 <-- profiling        stopwatches: count, mean and maximum
+   0.504 <-- profiling_reset  reset stopwatches
+   0.554 <-- get_voltage      voltage on GP26, ADC input 0
+   0.554 <-- get_temp         chip temperature, degrees Celsius
+   1.507 --> info
+   1.558 <-- info
+   1.558 <-- name: es-temp
+   1.558 <-- version: 1.0.0
+   1.558 <-- project: 312-temp
+   1.558 <-- repo: https://github.com/notqpe/es-student
+   1.558 <-- board: pico
+   1.558 <-- serial: 5035586062A07A9F
+   1.558 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.558 <-- pico-sdk: 2.3.0
+   2.512 --> get_temp
+   2.562 <-- get_temp
+   2.562 <-- temp: 28.1 C
+   3.518 --> get_temp
+   3.568 <-- get_temp
+   3.568 <-- temp: 31.4 C
+   4.523 --> get_temp
+   4.573 <-- get_temp
+   4.574 <-- temp: 31.4 C
+   5.529 --> get_voltage
+   5.580 <-- get_voltage
+   5.580 <-- voltage: 0.520 V
+итог: отправлено кадров 7, принято строк 32

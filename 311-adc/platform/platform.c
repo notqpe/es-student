@@ -15,6 +15,13 @@
 #define ADC_VREF_V 3.3f
 #define ADC_LEVELS 4096
 
+// встроенный датчик температуры — канал 4
+#define ADC_TEMP_CHANNEL 4
+
+// по RP2040 Datasheet, 4.9.5: при 27 °C на датчике 0,706 В, и падает на 1,721 мВ на градус
+#define TEMP_SENSOR_V_AT_27C 0.706f
+#define TEMP_SENSOR_V_PER_C 0.001721f
+
 void platform_init(void)
 {
     stdio_init_all();
@@ -28,6 +35,9 @@ void platform_init(void)
 
     adc_init();
     adc_gpio_init(ADC_PIN);
+
+    // питание датчика температуры включается отдельно
+    adc_set_temp_sensor_enabled(true);
 }
 
 void platform_led_set(bool on)
@@ -41,8 +51,20 @@ bool platform_button_read(void)
     return !gpio_get(BUTTON_PIN);
 }
 
+// выбирает канал, снимает отсчёт и переводит код в вольты
+static float adc_read_volts(unsigned channel)
+{
+    adc_select_input(channel);
+    return adc_read() * ADC_VREF_V / ADC_LEVELS;
+}
+
 float platform_voltage_read(void)
 {
-    adc_select_input(ADC_CHANNEL);
-    return adc_read() * ADC_VREF_V / ADC_LEVELS;
+    return adc_read_volts(ADC_CHANNEL);
+}
+
+float platform_temp_read(void)
+{
+    float volts = adc_read_volts(ADC_TEMP_CHANNEL);
+    return 27.0f - (volts - TEMP_SENSOR_V_AT_27C) / TEMP_SENSOR_V_PER_C;
 }
