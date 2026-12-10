@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: 5035586062A07A9F
 порт: /dev/ttyACM0
-начало: 2026-12-10T13:25:28
+начало: 2026-12-10T13:29:46
    0.000 --> 
    0.502 --> help
    0.503 <-- help
@@ -22,25 +22,25 @@
    0.554 <-- get_voltage      voltage on GP26, ADC input 0
    0.554 <-- get_temp         chip temperature, degrees Celsius
    1.507 --> info
-   1.558 <-- info
-   1.558 <-- name: es-temp
-   1.558 <-- version: 1.0.0
-   1.558 <-- project: 312-temp
-   1.558 <-- repo: https://github.com/notqpe/es-student
-   1.558 <-- board: pico
-   1.558 <-- serial: 5035586062A07A9F
-   1.558 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   1.558 <-- pico-sdk: 2.3.0
-   2.512 --> get_temp
-   2.562 <-- get_temp
-   2.562 <-- temp: 28.1 C
-   3.518 --> get_temp
-   3.568 <-- get_temp
-   3.568 <-- temp: 31.4 C
-   4.523 --> get_temp
-   4.573 <-- get_temp
-   4.574 <-- temp: 31.4 C
-   5.529 --> get_voltage
-   5.580 <-- get_voltage
-   5.580 <-- voltage: 0.520 V
+   1.557 <-- info
+   1.557 <-- name: es-adc
+   1.557 <-- version: 1.0.0
+   1.557 <-- project: 311-adc
+   1.557 <-- repo: https://github.com/notqpe/es-student
+   1.557 <-- board: pico
+   1.557 <-- serial: 5035586062A07A9F
+   1.557 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.557 <-- pico-sdk: 2.3.0
+   2.511 --> get_temp
+   2.561 <-- get_temp
+   2.561 <-- temp: 31.4 C
+   3.515 --> get_temp
+   3.566 <-- get_temp
+   3.566 <-- temp: 31.4 C
+   4.520 --> get_temp
+   4.571 <-- get_temp
+   4.571 <-- temp: 31.4 C
+   5.527 --> get_voltage
+   5.578 <-- get_voltage
+   5.578 <-- voltage: 0.523 V
 итог: отправлено кадров 7, принято строк 32

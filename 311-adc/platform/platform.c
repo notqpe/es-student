@@ -1,5 +1,7 @@
 #include "platform/platform.h"
 
+#include <stdint.h>
+
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "hardware/adc.h"
@@ -21,6 +23,9 @@
 // по RP2040 Datasheet, 4.9.5: при 27 °C на датчике 0,706 В, и падает на 1,721 мВ на градус
 #define TEMP_SENSOR_V_AT_27C 0.706f
 #define TEMP_SENSOR_V_PER_C 0.001721f
+
+// число отсчётов для усреднения температуры
+#define TEMP_SAMPLES 16
 
 void platform_init(void)
 {
@@ -51,20 +56,26 @@ bool platform_button_read(void)
     return !gpio_get(BUTTON_PIN);
 }
 
-// выбирает канал, снимает отсчёт и переводит код в вольты
-static float adc_read_volts(unsigned channel)
-{
-    adc_select_input(channel);
-    return adc_read() * ADC_VREF_V / ADC_LEVELS;
-}
-
 float platform_voltage_read(void)
 {
-    return adc_read_volts(ADC_CHANNEL);
+    adc_select_input(ADC_CHANNEL);
+    return adc_read() * ADC_VREF_V / ADC_LEVELS;
 }
 
 float platform_temp_read(void)
 {
-    float volts = adc_read_volts(ADC_TEMP_CHANNEL);
+    adc_select_input(ADC_TEMP_CHANNEL);
+
+    // после переключения канала датчик с большим сопротивлением не успевает
+    // установиться: первый отсчёт выбрасываем
+    adc_read();
+
+    // один отсчёт шумит на несколько градусов, поэтому усредняем
+    uint32_t sum = 0;
+    for (int i = 0; i < TEMP_SAMPLES; i++) {
+        sum += adc_read();
+    }
+    float volts = (float)sum / TEMP_SAMPLES * ADC_VREF_V / ADC_LEVELS;
+
     return 27.0f - (volts - TEMP_SENSOR_V_AT_27C) / TEMP_SENSOR_V_PER_C;
 }
