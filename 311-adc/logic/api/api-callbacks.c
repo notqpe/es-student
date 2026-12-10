@@ -215,6 +215,20 @@ static void cmd_get_voltage(const command_t *command)
     printf("voltage: %.3f V\n", (double)platform_voltage_read());
 }
 
+static void cmd_charge_on(const command_t *command)
+{
+    (void)command;
+    platform_charge_set(true);
+    printf("charge: on\n");
+}
+
+static void cmd_charge_off(const command_t *command)
+{
+    (void)command;
+    platform_charge_set(false);
+    printf("charge: off\n");
+}
+
 // период телеметрии по умолчанию
 #define TELEMETRY_DEFAULT_PERIOD_MS 100
 
@@ -269,6 +283,8 @@ const api_command_t api_commands[] = {
     { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
     { "tm_start", "start telemetry: tm_start [period_ms]", cmd_tm_start },
     { "tm_stop", "stop telemetry", cmd_tm_stop },
+    { "charge_on", "3.3 V on GP22, charge RC circuit", cmd_charge_on },
+    { "charge_off", "0 V on GP22, discharge RC circuit", cmd_charge_off },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

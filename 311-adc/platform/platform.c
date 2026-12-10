@@ -9,6 +9,9 @@
 #define LED_PIN 25
 #define BUTTON_PIN 15
 
+// вывод, через резистор заряжающий конденсатор RC-цепи
+#define CHARGE_PIN 22
+
 // вход АЦП: вывод GP26, канал 0
 #define ADC_PIN 26
 #define ADC_CHANNEL 0
@@ -38,6 +41,11 @@ void platform_init(void)
     gpio_set_dir(BUTTON_PIN, GPIO_IN);
     gpio_pull_up(BUTTON_PIN);
 
+    // конденсатор остаётся разряженным, пока заряд не включат
+    gpio_init(CHARGE_PIN);
+    gpio_set_dir(CHARGE_PIN, GPIO_OUT);
+    gpio_put(CHARGE_PIN, false);
+
     adc_init();
     adc_gpio_init(ADC_PIN);
 
@@ -48,6 +56,11 @@ void platform_init(void)
 void platform_led_set(bool on)
 {
     gpio_put(LED_PIN, on);
+}
+
+void platform_charge_set(bool on)
+{
+    gpio_put(CHARGE_PIN, on);
 }
 
 bool platform_button_read(void)

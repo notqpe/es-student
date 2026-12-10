@@ -7,6 +7,9 @@ void platform_init(void);
 
 void platform_led_set(bool on);
 
+// 3,3 В на выводе заряда RC-цепи (GP22) или ноль
+void platform_charge_set(bool on);
+
 // нажата ли кнопка сейчас, без подавления дребезга
 bool platform_button_read(void);
 
